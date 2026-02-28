@@ -16,7 +16,7 @@ const ContactPage: React.FC = () => {
         />
       </Helmet>
 
-      <div className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="page-shell">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle 
             title="Get in Touch" 
@@ -30,50 +30,50 @@ const ContactPage: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <h2 className="text-2xl font-bold mb-6 text-gray-900">Contact Information</h2>
-              <p className="text-gray-700 mb-8">
+              <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">Contact Information</h2>
+              <p className="mb-8 text-slate-700 dark:text-slate-300">
                 Feel free to reach out through any of the following channels. I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
               </p>
 
               <div className="space-y-6 mb-8">
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-primary-100 p-3 rounded-full text-primary-600 mr-4 dark:bg-gray-800">
+                  <div className="mr-4 rounded-full bg-sky-100 p-3 text-sky-700 dark:bg-slate-800 dark:text-cyan-300">
                     <Mail className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-1">Email</h3>
-                    <p className="text-gray-700">sivasath287@gmail.com</p>
+                    <h3 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">Email</h3>
+                    <p className="text-slate-700 dark:text-slate-300">sivasath287@gmail.com</p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-primary-100 p-3 rounded-full text-primary-600 mr-4 dark:bg-gray-800">
+                  <div className="mr-4 rounded-full bg-sky-100 p-3 text-sky-700 dark:bg-slate-800 dark:text-cyan-300">
                     <MapPin className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-1">Location</h3>
-                    <p className="text-gray-700">Chennai, TN</p>
+                    <h3 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">Location</h3>
+                    <p className="text-slate-700 dark:text-slate-300">Chennai, TN</p>
                   </div>
                 </div>
 
                 <div className="flex items-start">
-                  <div className="flex-shrink-0 bg-primary-100 p-3 rounded-full text-primary-600 mr-4 dark:bg-gray-800">
+                  <div className="mr-4 rounded-full bg-sky-100 p-3 text-sky-700 dark:bg-slate-800 dark:text-cyan-300">
                     <Clock className="h-6 w-6" />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold mb-1">Working Hours</h3>
-                    <p className="text-gray-700">Monday - Friday: 9am - 6pm</p>
+                    <h3 className="mb-1 text-lg font-semibold text-slate-900 dark:text-white">Working Hours</h3>
+                    <p className="text-slate-700 dark:text-slate-300">Monday - Friday: 9am - 6pm</p>
                   </div>
                 </div>
               </div>
 
-              <h3 className="text-lg font-semibold mb-4">Connect with Me</h3>
+              <h3 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Connect with Me</h3>
               <div className="flex space-x-4">
                 <a
                   href="https://www.linkedin.com/in/sivagireeswaran-s/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition-colors"
+                  className="rounded-full bg-white/70 p-3 text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-cyan-100/10 dark:hover:text-cyan-300"
                   aria-label="LinkedIn"
                 >
                   <Linkedin className="h-5 w-5" />
@@ -82,7 +82,7 @@ const ContactPage: React.FC = () => {
                   href="https://github.com/Sivagireeswaran"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-gray-100 p-3 rounded-full text-gray-700 hover:bg-primary-100 hover:text-primary-600 transition-colors"
+                  className="rounded-full bg-white/70 p-3 text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-700 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-cyan-100/10 dark:hover:text-cyan-300"
                   aria-label="GitHub"
                 >
                   <Github className="h-5 w-5" />
@@ -118,7 +118,7 @@ const ContactPage: React.FC = () => {
           </div>
 
           <div className="mt-16">
-            <div className="h-96 rounded-xl overflow-hidden shadow-md">
+            <div className="h-96 overflow-hidden rounded-xl border border-sky-300/35 shadow-md dark:border-cyan-200/20">
               <iframe
                 title="Location Map"
                 className="w-full h-full border-0"

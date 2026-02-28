@@ -13,7 +13,7 @@ const Services: React.FC = () => {
   });
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+    <section className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle
           title="Services I Offer"
@@ -38,10 +38,10 @@ const Services: React.FC = () => {
                 y: -8,
                 transition: { duration: 0.3 }
               }}
-              className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700"
+              className="glass-card group relative overflow-hidden transition-all duration-300 hover:shadow-[0_16px_46px_rgba(2,132,199,0.28)]"
             >
               {/* Gradient overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-50 to-transparent dark:from-primary-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-200/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               
               <div className="relative p-8">
                 {/* Icon with background */}
@@ -52,12 +52,12 @@ const Services: React.FC = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
+                <h3 className="mb-3 text-xl font-bold text-slate-900 transition-colors duration-300 group-hover:text-sky-700 dark:text-white dark:group-hover:text-cyan-200">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                <p className="mb-6 leading-relaxed text-slate-700 dark:text-slate-300">
                   {service.description}
                 </p>
 
@@ -72,7 +72,7 @@ const Services: React.FC = () => {
                       transition={{ duration: 0.4, delay: (index * 0.1) + (idx * 0.05) }}
                     >
                       <CheckCircle className="w-5 h-5 text-primary-500 mr-3 mt-0.5 flex-shrink-0" />
-                      <span className="text-gray-700 dark:text-gray-300 text-sm">{feature}</span>
+                      <span className="text-sm text-slate-700 dark:text-slate-300">{feature}</span>
                     </motion.li>
                   ))}
                 </ul>
@@ -105,7 +105,7 @@ const Services: React.FC = () => {
             to="/services" 
             variant="outline"
             size="lg"
-            className="bg-white dark:bg-gray-800 border-2 border-primary-600 text-primary-600 hover:bg-primary-600 hover:text-white dark:hover:bg-primary-600 dark:hover:text-white transition-all duration-300"
+            className="border-sky-300/60 bg-white/60 text-sky-700 hover:bg-sky-100 dark:border-cyan-300/60 dark:bg-transparent dark:text-cyan-100 dark:hover:bg-cyan-100/10"
           >
             View All Services
           </Button>

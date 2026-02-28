@@ -32,16 +32,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div className="app-shell flex min-h-screen flex-col transition-colors duration-200">
       <Navbar />
-      <main className="flex-grow bg-white dark:bg-gray-900">
+      <main className="flex-grow">
         <AnimatePresence mode="wait">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
             transition={{ duration: 0.3 }}
-            className="bg-white dark:bg-gray-900"
+            className="relative z-10"
           >
             {children}
           </motion.div>
@@ -56,7 +56,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
             whileHover={{ scale: 1.1 }}
-            className="fixed bottom-8 right-8 bg-primary-600 hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 text-white p-3 rounded-full shadow-lg z-50 transition-colors duration-200"
+            className="fixed bottom-8 right-8 z-50 rounded-full border border-cyan-200/30 bg-cyan-500 p-3 text-slate-950 shadow-lg shadow-cyan-500/30 transition-colors duration-200 hover:bg-cyan-400"
             onClick={scrollToTop}
             aria-label="Scroll to top"
           >

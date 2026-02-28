@@ -4,7 +4,8 @@ import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import SectionTitle from '../components/ui/SectionTitle';
 import SkillBar, { SkillLevel } from '../components/ui/SkillBar';
-import { CheckCircle, Calendar, GraduationCap, Briefcase, Award, BookOpen, Mail, MapPin, Download, ExternalLink } from 'lucide-react';
+import SkillIcon from '../components/ui/SkillIcon';
+import { CheckCircle, Calendar, GraduationCap, Briefcase, Award, BookOpen, Mail, MapPin, Download, ExternalLink, Building2, Bot } from 'lucide-react';
 
 const AboutPage: React.FC = () => {
   const [ref, inView] = useInView({
@@ -17,125 +18,90 @@ const AboutPage: React.FC = () => {
     threshold: 0.3,
   });
 
-  // Spotlight skills for bars (6-8)
+  // Spotlight skills aligned with latest resume
   const spotlightSkills: { name: string; level: SkillLevel; score: number; proofLinks?: { label: string; href: string }[] }[] = [
-    { name: 'Python', level: 'Expert', score: 92, proofLinks: [ { label: 'Fraud Detection (GitHub)', href: 'https://github.com/Sivagireeswaran/Fraud_detection' } ] },
-    { name: 'scikit-learn', level: 'Advanced', score: 85, proofLinks: [ { label: 'Fraud Detection Metrics', href: 'https://github.com/Sivagireeswaran/Fraud_detection' } ] },
-    { name: 'Sentence-BERT / NLP', level: 'Advanced', score: 82, proofLinks: [ { label: 'Semantic Similarity API', href: 'https://semantic-similarity-api-production-d0eb.up.railway.app/' } ] },
-    { name: 'React', level: 'Advanced', score: 80, proofLinks: [ { label: 'HRMS Enhancements (Portfolio)', href: '/portfolio#hrms-enhancements' } ] },
-    { name: 'OpenCV / CV', level: 'Advanced', score: 78, proofLinks: [ { label: 'Biomechanics Analysis', href: '#' } ] },
-    { name: 'Docker', level: 'Advanced', score: 76, proofLinks: [ { label: 'API Deployment', href: 'https://semantic-similarity-api-production-d0eb.up.railway.app/' } ] },
-    { name: 'Multimodal Classification (BERT + VGG19)', level: 'Advanced', score: 81, proofLinks: [ { label: 'IEEE Xplore Paper', href: 'https://ieeexplore.ieee.org/abstract/document/10899719' } ] },
-    { name: 'Product & PM (PRDs, A/B)', level: 'Advanced', score: 78 },
+    { name: 'Python', level: 'Expert', score: 93, proofLinks: [ { label: 'Smart Order Router (Portfolio)', href: '/portfolio#blockhouse-sor-backtest' } ] },
+    { name: 'YOLOv8', level: 'Advanced', score: 90 },
+    { name: 'OpenCV', level: 'Advanced', score: 88 },
+    { name: 'Prompt Engineering (zero-shot, few-shot, RAG)', level: 'Advanced', score: 88 },
+    { name: 'Text2SQL', level: 'Advanced', score: 86 },
+    { name: 'C#', level: 'Advanced', score: 86, proofLinks: [ { label: 'Activity Monitor (Portfolio)', href: '/portfolio#activity-monitor' } ] },
+    { name: 'React', level: 'Advanced', score: 82, proofLinks: [ { label: 'HRMS Enhancements (Portfolio)', href: '/portfolio#hrms-enhancements' } ] },
+    { name: 'AWS', level: 'Advanced', score: 82 },
   ];
 
   const skills = [
-    // Core programming & CS fundamentals
-    'Python', 'C#', 'Java', 'JavaScript', 'TypeScript', 'HTML/CSS',
-    'Data Structures & Algorithms', 'OOP', 'Distributed Systems', 'Computer Networks',
-
-    // Web & App frameworks
-    'React', 'Angular', 'Next.js', 'Redux', 'Tailwind CSS', 'Node.js', 'Express.js', 'Flask', 'Django', 'FastAPI', '.NET Core',
-
-    // Databases & Cloud
-    'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Firebase', 'AWS', 'Google Cloud Platform',
-
-    // ML / DL toolchain
-    'scikit-learn', 'Pandas', 'NumPy', 'TensorFlow', 'PyTorch', 'OpenCV', 'Matplotlib', 'Seaborn', 'SHAP', 'Optuna',
-
-    // Foundation & task-specific models
-    'GPT-4 / 4o', 'LLaMA', 'Claude', 'BERT / RoBERTa', 'Sentence-BERT', 'VGG16 / VGG19', 'YOLOv8', 'RandomForest', 'XGBoost', 'LightGBM',
-
-    // MLOps & Deployment
-    'Docker', 'GitHub Actions (CI/CD)', 'Gunicorn', 'Railway / Vercel', 'DVC', 'MLflow',
-
-    // Data engineering & orchestration
-    'ETL Pipelines', 'Airflow', 'Data Validation',
-
-    // Product & PM
-    'Product Discovery', 'A/B Testing', 'Experiment Design', 'PRD Writing', 'Jira', 'Confluence', 'Scrum', 'Kanban',
-
-    // Tooling & productivity
-    'Git/GitHub', 'VS Code', 'Linux', 'Shell Scripting (Bash, PowerShell)', 'Postman'
+    'Python', 'C#', 'SQL', 'MySQL', 'HTML/CSS', 'Scala',
+    'TensorFlow', 'PyTorch', 'scikit-learn', 'OpenCV', 'Transformers (Hugging Face)', 'Pandas', 'NumPy', 'YOLOv8',
+    'OpenAI', 'Claude', 'LLaMA', 'LangChain', 'Langgraph', 'FAISS', 'Text2SQL', 'N8N', 'Claude Code', 'GitHub Copilot', 'MCP (Model Context Protocol)',
+    '.NET Core', 'React', 'Angular', 'Flask', 'Apache Tomcat', 'Node.js', 'Express.js', 'RESTful APIs', 'Webhooks',
+    'PostgreSQL', 'PostGIS', 'MariaDB', 'Supabase', 'AWS', 'Google Cloud Platform', 'Vector Databases',
+    'Git/GitHub', 'VS Code', 'Visual Studio', 'Android Studio', 'Linux'
   ];
 
   // Structured skills by category for better UX
   const skillCategories: Record<string, string[]> = {
-    'Core CS': [
-      'Python', 'C#', 'Java', 'JavaScript', 'TypeScript', 'HTML/CSS',
-      'Data Structures & Algorithms', 'OOP', 'Distributed Systems', 'Computer Networks'
-    ],
-    'Frontend': [
-      'React', 'Angular', 'Next.js', 'Redux', 'Tailwind CSS'
-    ],
-    'Backend': [
-      'Node.js', 'Express.js', 'Flask', 'Django', 'FastAPI', '.NET Core'
-    ],
-    'Databases & Cloud': [
-      'SQL', 'MySQL', 'PostgreSQL', 'MongoDB', 'Redis', 'Firebase', 'AWS', 'Google Cloud Platform'
-    ],
-    'ML / DL': [
-      'scikit-learn', 'Pandas', 'NumPy', 'TensorFlow', 'PyTorch', 'OpenCV', 'Matplotlib', 'Seaborn', 'SHAP', 'Optuna'
-    ],
-    'Models': [
-      'GPT-4 / 4o', 'LLaMA', 'Claude', 'BERT / RoBERTa', 'Sentence-BERT', 'VGG16 / VGG19', 'YOLOv8', 'RandomForest', 'XGBoost', 'LightGBM'
-    ],
-    'MLOps & Deploy': [
-      'Docker', 'GitHub Actions (CI/CD)', 'Gunicorn', 'Railway / Vercel', 'DVC', 'MLflow'
-    ],
-    'Data Eng': [
-      'ETL Pipelines', 'Airflow', 'Data Validation'
-    ],
-    'Product & PM': [
-      'Product Discovery', 'A/B Testing', 'Experiment Design', 'PRD Writing', 'Jira', 'Confluence', 'Scrum', 'Kanban'
-    ],
-    'Tooling': [
-      'Git/GitHub', 'VS Code', 'Linux', 'Shell Scripting (Bash, PowerShell)', 'Postman'
-    ],
+    'Core CS': ['Python', 'C#', 'SQL', 'MySQL', 'HTML/CSS', 'Scala', 'Data Structures & Algorithms', 'OOP', 'Computer Networks'],
+    'AI / ML': ['TensorFlow', 'PyTorch', 'scikit-learn', 'OpenCV', 'Transformers (Hugging Face)', 'Pandas', 'NumPy', 'Matplotlib', 'YOLOv8', 'CNN', 'Image Processing', 'Real-time Detection'],
+    'LLMs & Prompt': ['OpenAI', 'Claude', 'LLaMA', 'LangChain', 'Langgraph', 'FAISS', 'Vector Databases', 'Text2SQL', 'Voice Models (TTS & STT)', 'N8N', 'Automation Workflows', 'Claude Code', 'GitHub Copilot', 'MCP (Model Context Protocol)'],
+    'Frameworks': ['.NET Core', 'React', 'Angular', 'Flask', 'Apache Tomcat', 'Node.js', 'Express.js', 'RESTful APIs', 'Webhooks'],
+    'Databases & Cloud': ['PostgreSQL', 'PostGIS', 'MariaDB', 'MySQL', 'Supabase', 'AWS', 'Google Cloud Platform', 'Amazon Web Services'],
+    'Program Mgmt': ['Program Scope Definition', 'Goal Setting', 'Success Metrics Design', 'Project Planning', 'Milestone Tracking', 'Technical Documentation', 'Project Documentation', 'Dashboard Creation', 'Progress Reports'],
+    'Geospatial': ['ArcGIS', 'QGIS', 'Geospatial Analysis', 'Spatial Data Processing', 'Map Visualization'],
+    'Tooling': ['Git/GitHub', 'VS Code', 'Visual Studio', 'Android Studio', 'Linux'],
   };
 
   const categoryKeys = Object.keys(skillCategories);
   const [activeCategory, setActiveCategory] = React.useState<string>(categoryKeys[0]);
   const [skillSearch, setSkillSearch] = React.useState<string>('');
   const [showAll, setShowAll] = React.useState<boolean>(false);
-  const roadmapSkills: string[] = ['C++', 'Go', 'Rust'];
+  const roadmapSkills: string[] = ['Rust', 'Kubernetes', 'MLOps'];
 
   const experience = [
     {
-      title: 'AI Intern',
-      company: 'NYX AI (Remote)',
-      period: 'June 2025 – Present',
+      title: 'Software Engineer (GenAI)',
+      company: 'LTI Mindtree (Chennai, TN)',
+      period: 'September 2025 - Present',
       description: (
         <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
-          <li>Researched state-of-the-art diffusion models and controllable image generation; evaluated multi-modal alignment with CLIP-style objectives for text-to-image grounding.</li>
-          <li>Built prototype pipelines integrating prompt engineering, safety filters, and image post-processing to improve visual fidelity and reduce artifacts.</li>
-          <li>Designed lightweight user studies to benchmark prompt templates and guidance strategies; analyzed outcomes to recommend default presets for internal tools.</li>
-          <li>Collaborated on productizing model endpoints (FastAPI + Docker) and documented PRDs for future features, aligning research with roadmap and stakeholder needs.</li>
+          <li>Developed a production-ready YOLOv8 object detection pipeline and optimized GPU data flows, reaching 92% detection accuracy.</li>
+          <li>Architected a secure MCP server on AWS to streamline internal data exchange and reduce latency by 30%.</li>
+          <li>Drove execution for a $500K+ client program through SOW authoring, sprint tracking, and cross-functional delivery coordination.</li>
+        </ul>
+      ),
+    },
+    {
+      title: 'Generative AI Intern',
+      company: 'NYX AI (Remote)',
+      period: 'June 2025 - September 2025',
+      description: (
+        <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
+          <li>Implemented a Text-to-SQL engine integrating Azure schemas and NLP logic, achieving 95% accuracy for complex database operations.</li>
+          <li>Enhanced assistant capabilities with advanced TTS/STT models, improving user engagement by 40%.</li>
+          <li>Managed the lifecycle of a sales automation system in n8n Cloud, improving lead tracking by 60% and automating executive dashboards.</li>
         </ul>
       ),
     },
     {
       title: 'Software Developer Intern',
-      company: 'SCM Cube Technologies, Chennai, Tamil Nadu',
-      period: 'November 2024 – May 2025',
+      company: 'SCM Cube Technologies (Chennai, TN)',
+      period: 'November 2024 - May 2025',
       description: (
         <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
-          <li>Designed and implemented an enterprise-grade Activity Monitor using C#, .NET, and MySQL, deployed across 30+ computers to analyze system performance, track usage patterns, and manage asset inventories in real-time.</li>
-          <li>Enhanced Human Resource Management System (HRMS) by designing new screens and refining user experience, leveraging Angular, React, and JavaScript to improve operational efficiency and data accessibility.</li>
-          <li>Architected a robust database synchronization tool, integrating SQL Server with MySQL on Linux to automate data transfers and enhance cross-platform accessibility, while also implementing an automated email reporting system in C# that leveraged SMTP to deliver structured reports from SQL Server, securely storing insights in a MySQL database for improved administrative decision-making.</li>
+          <li>Engineered an enterprise-grade Activity Monitor in C#, .NET, and MySQL deployed across 30+ systems, reducing downtime by 25%.</li>
+          <li>Revamped HRMS workflows and UI across 10+ modules using Angular and React, increasing data accessibility by 40%.</li>
+          <li>Built a cross-platform replication system between SQL Server and MySQL with reliable synchronization and automated exchange.</li>
         </ul>
       ),
     },
     {
       title: 'Prompt Engineer Intern',
       company: 'VKCI Groups (Remote)',
-      period: 'April 2024 – October 2024',
+      period: 'April 2024 - October 2024',
       description: (
         <ul className="list-disc pl-5 space-y-2 text-gray-700 dark:text-gray-300">
-          <li>Engineered advanced prompts for ChatGPT, LLaMA, and Claude, optimizing zero-shot and few-shot performance across summarization, question answering, and code generation tasks.</li>
-          <li>Developed a dynamic prompt testing framework to systematically evaluate LLM outputs for accuracy, relevance, and hallucination, using Python and OpenAI APIs.</li>
-          <li>Collaborated on the design of a retrieval-augmented generation (RAG) pipeline using FAISS and LangChain, enabling context-aware response generation from internal documentation.</li>
-          <li>Led internal documentation on prompt engineering strategies, maintaining a knowledge base of effective templates for different LLM use cases, which improved prompt performance consistency by 30%.</li>
+          <li>Refined 100+ prompts for ChatGPT, LLaMA, and Claude, improving output quality and precision by 35%.</li>
+          <li>Co-developed a RAG pipeline using FAISS and LangChain, reducing irrelevant responses by 40%.</li>
         </ul>
       ),
     },
@@ -145,7 +111,7 @@ const AboutPage: React.FC = () => {
     {
       degree: 'Bachelor of Technology in Computer Science Engineering',
       institution: 'Amrita Vishwa Vidyapeetham, Chennai, Tamil Nadu',
-      year: 'Oct 2021 – May 2025',
+      year: 'Oct 2021 - May 2025',
       description: ''
     }
   ];
@@ -163,7 +129,7 @@ const AboutPage: React.FC = () => {
         <>
           Published research on a two-stage classification approach integrating deep learning for content moderation. Achieved 83% accuracy for offensive content.<br />
           <span className="block mt-2 text-xs text-gray-600 dark:text-gray-400">
-            DOI: <a href="https://doi.org/10.1109/CICT64037.2024.10899719" target="_blank" rel="noopener noreferrer" className="underline text-primary-600 hover:text-primary-800 dark:hover:text-primary-400">10.1109/CICT64037.2024.10899719</a> — IEEE Xplore: <a href="https://ieeexplore.ieee.org/document/10823312" target="_blank" rel="noopener noreferrer" className="underline text-primary-600 hover:text-primary-800 dark:hover:text-primary-400">ieeexplore.ieee.org/document/10823312</a>
+            DOI: <a href="https://doi.org/10.1109/CICT64037.2024.10899719" target="_blank" rel="noopener noreferrer" className="underline text-amber-700 hover:text-amber-800 dark:hover:text-amber-300">10.1109/CICT64037.2024.10899719</a> — IEEE Xplore: <a href="https://ieeexplore.ieee.org/document/10823312" target="_blank" rel="noopener noreferrer" className="underline text-amber-700 hover:text-amber-800 dark:hover:text-amber-300">ieeexplore.ieee.org/document/10823312</a>
           </span>
         </>
       )
@@ -197,6 +163,14 @@ const AboutPage: React.FC = () => {
     }
   ];
 
+  const timelineItems = [
+    { year: '2021', title: 'B.Tech CSE', org: 'Amrita Vishwa Vidyapeetham', desc: 'Started Computer Science Engineering program.', icon: <GraduationCap className="h-5 w-5 text-amber-700 dark:text-amber-300" /> },
+    { year: '2024', title: 'Prompt Engineer Intern', org: 'VKCI Groups', desc: 'Built prompt workflows and RAG pipelines for LLM apps.', icon: <Bot className="h-5 w-5 text-amber-700 dark:text-amber-300" /> },
+    { year: '2024', title: 'Software Developer Intern', org: 'SCM Cube Technologies', desc: 'Delivered Activity Monitor and HRMS platform improvements.', icon: <Briefcase className="h-5 w-5 text-amber-700 dark:text-amber-300" /> },
+    { year: '2025', title: 'Generative AI Intern', org: 'NYX AI', desc: 'Shipped Text-to-SQL, TTS/STT, and n8n automation systems.', icon: <Bot className="h-5 w-5 text-amber-700 dark:text-amber-300" /> },
+    { year: 'Present', title: 'Software Engineer (GenAI)', org: 'LTI Mindtree', desc: 'Production YOLOv8 pipeline, AWS MCP server, and program delivery.', icon: <Building2 className="h-5 w-5 text-amber-700 dark:text-amber-300" /> },
+  ];
+
   return (
     <>
       <Helmet>
@@ -204,7 +178,7 @@ const AboutPage: React.FC = () => {
         <meta name="description" content="Sivagireeswaran S - Software Developer, ML Researcher, and Tech Enthusiast." />
       </Helmet>
 
-      <div className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="page-shell">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle title="About Me" center />
 
@@ -217,11 +191,11 @@ const AboutPage: React.FC = () => {
               className="relative"
             >
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-2xl transform rotate-3"></div>
+                <div className="absolute inset-0 rotate-3 rounded-2xl bg-gradient-to-br from-amber-300/25 to-zinc-700/15"></div>
                 <img
                   src="/imagee.jpg"
                   alt="Sivagireeswaran S portrait"
-                  className="relative z-10 rounded-2xl shadow-2xl w-full hover:scale-105 transition-transform duration-300"
+                  className="relative z-10 w-full rounded-2xl border border-amber-300/25 shadow-2xl transition-transform duration-300 hover:scale-105"
                 />
               </div>
             </motion.div>
@@ -233,17 +207,17 @@ const AboutPage: React.FC = () => {
               className="space-y-6"
             >
               <div>
-                <h2 className="text-4xl font-bold mb-3 text-gray-900 dark:text-gray-100">Sivagireeswaran S</h2>
-                <h3 className="text-xl text-primary-600 dark:text-primary-400 mb-4 font-semibold">Software Developer | ML Researcher</h3>
+                <h2 className="mb-3 text-4xl font-bold text-slate-900 dark:text-white">Sivagireeswaran S</h2>
+                <h3 className="mb-4 text-xl font-semibold text-amber-700 dark:text-amber-200">Software Developer | ML Researcher</h3>
               </div>
               
               <div className="space-y-3">
-                <div className="flex items-center text-gray-700 dark:text-gray-300">
-                  <MapPin className="w-5 h-5 mr-3 text-primary-500" /> 
+                <div className="flex items-center text-slate-700 dark:text-slate-300">
+                  <MapPin className="mr-3 h-5 w-5 text-amber-400" /> 
                   <span>Chennai, Tamil Nadu, India</span>
                 </div>
-                <div className="flex items-center text-gray-700 dark:text-gray-300">
-                  <Mail className="w-5 h-5 mr-3 text-primary-500" /> 
+                <div className="flex items-center text-slate-700 dark:text-slate-300">
+                  <Mail className="mr-3 h-5 w-5 text-amber-400" /> 
                   <span>sivasath287@gmail.com</span>
               </div>
               </div>
@@ -254,21 +228,21 @@ const AboutPage: React.FC = () => {
                 className="pt-4"
               >
                 <a
-                  href="/Sivagireeswaran.S_CV.pdf"
+                  href="/Siva_without_photo_28-02.pdf"
                   download
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 text-lg"
+                  className="inline-flex items-center gap-3 rounded-xl border border-amber-300/40 bg-amber-700 px-8 py-4 text-lg font-semibold text-white shadow-lg shadow-amber-700/25 transition-all duration-300 hover:bg-amber-800 dark:bg-amber-500 dark:text-zinc-950 dark:shadow-amber-500/30 dark:hover:bg-amber-400"
                 >
                   <Download className="w-5 h-5" /> Download CV
                 </a>
               </motion.div>
 
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
+              <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
                 I am a passionate software developer and researcher with a strong background in distributed systems, machine learning, and full-stack development. I enjoy building scalable solutions and contributing to impactful projects in both academic and industry settings.
               </p>
 
               {/* Skills Preview */}
               <div>
-                <h4 className="text-lg font-semibold mb-3 text-gray-900 dark:text-gray-100">Key Skills</h4>
+                <h4 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Key Skills</h4>
                 <div className="flex flex-wrap gap-2">
                   {skills.slice(0, 6).map((skill, index) => (
                     <motion.span
@@ -276,7 +250,7 @@ const AboutPage: React.FC = () => {
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
-                      className="px-3 py-1 bg-gradient-to-r from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 text-primary-700 dark:text-primary-300 rounded-full text-sm font-medium border border-primary-200 dark:border-primary-700"
+                      className="chip"
                   >
                     {skill}
                     </motion.span>
@@ -291,15 +265,14 @@ const AboutPage: React.FC = () => {
             <SectionTitle title="My Journey" subtitle="Professional Timeline" center />
             <div className="relative w-full max-w-6xl mx-auto overflow-x-auto">
               {/* Horizontal Timeline Line */}
-              <div className="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-primary-200 via-primary-400 to-primary-600 dark:from-primary-800 dark:via-primary-600 dark:to-primary-400 z-0"></div>
-              <div className="flex justify-between items-center relative z-10 min-w-[700px]">
-                {[
-                  { year: '2003', title: 'Journey Begins', desc: 'Born & started my journey', icon: '👶' },
-                  { year: '2021', title: 'B.Tech Degree', desc: 'Started B.Tech in Computer Science', icon: '🎓' },
-                  { year: '2024', title: 'VKCI Group', desc: 'Prompt Engineer Intern', icon: '🤖' },
-                  { year: '2024', title: 'SCM Cube', desc: 'Software Developer Intern', icon: '💻' },
-                  { year: '2025', title: 'NYX AI', desc: 'AI Intern (Current)', icon: '🚀' }
-                ].map((item, index) => (
+              <div className="absolute top-1/2 left-0 w-full h-1 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 dark:from-amber-800 dark:via-amber-600 dark:to-amber-400 z-0"></div>
+              <div className="flex justify-between items-center relative z-10 min-w-[820px] gap-6">
+                {timelineItems.map((item, index) => {
+                  const yearLabel = String(item.year);
+                  const longYearLabel = yearLabel.length > 4;
+                  const yearNodeSizeClass = longYearLabel ? 'h-16 w-16 text-xs' : 'h-12 w-12 text-base';
+
+                  return (
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, y: 40 }}
@@ -312,12 +285,13 @@ const AboutPage: React.FC = () => {
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={timelineInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.5, delay: index * 0.2 + 0.1 }}
-                      className={`bg-white dark:bg-gray-800 p-5 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 mb-6 ${index % 2 === 0 ? 'order-1' : 'order-3'}`}
+                      className={`glass-card mb-6 p-5 ${index % 2 === 0 ? 'order-1' : 'order-3'}`}
                     >
-                      <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-xl mb-2 mx-auto">
-                        <span className="text-xl">{item.icon}</span>
+                      <div className="flex items-center justify-center w-10 h-10 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-xl mb-2 mx-auto">
+                        {item.icon}
                     </div>
                       <h4 className="text-base font-bold text-gray-900 dark:text-gray-100 mb-1">{item.title}</h4>
+                      <p className="text-xs font-medium text-amber-700 dark:text-amber-400 mb-1">{item.org}</p>
                       <p className="text-xs text-gray-600 dark:text-gray-400">{item.desc}</p>
                     </motion.div>
                     {/* Timeline Node */}
@@ -325,12 +299,13 @@ const AboutPage: React.FC = () => {
                       initial={{ scale: 0 }}
                       animate={timelineInView ? { scale: 1 } : { scale: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.2 + 0.2, type: "spring", stiffness: 200 }}
-                      className="w-12 h-12 bg-gradient-to-br from-primary-500 to-primary-600 dark:from-primary-600 dark:to-primary-500 rounded-full flex items-center justify-center text-white font-bold text-base shadow-lg border-4 border-white dark:border-gray-800 z-10"
+                      className={`z-10 flex items-center justify-center rounded-full border-4 border-slate-950 bg-gradient-to-br from-amber-400 to-amber-600 font-bold text-slate-950 shadow-lg ${yearNodeSizeClass}`}
                     >
-                      {item.year}
+                      {yearLabel}
                     </motion.div>
                   </motion.div>
-                ))}
+                );
+                })}
               </div>
             </div>
           </div>
@@ -345,16 +320,16 @@ const AboutPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700"
+                  className="glass-card group p-8 transition-all duration-300 hover:shadow-[0_16px_46px_rgba(139,107,46,0.3)]"
                 >
                   <div className="flex items-start mb-6">
-                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                      <Briefcase className="text-primary-600 dark:text-primary-400 h-6 w-6" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                      <Briefcase className="text-amber-700 dark:text-amber-300 h-6 w-6" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">{job.title}</h3>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium mb-2">{job.company}</p>
-                      <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm">
+                      <h3 className="mb-1 text-xl font-bold text-slate-900 dark:text-white">{job.title}</h3>
+                      <p className="mb-2 font-medium text-amber-700 dark:text-amber-200">{job.company}</p>
+                      <div className="flex items-center text-sm text-slate-700 dark:text-slate-300">
                         <Calendar className="mr-2 h-4 w-4" />
                         <span>{job.period}</span>
                   </div>
@@ -385,7 +360,7 @@ const AboutPage: React.FC = () => {
                   <button
                     key={cat}
                     onClick={() => { setActiveCategory(cat); setShowAll(false); setSkillSearch(''); }}
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${activeCategory === cat ? 'bg-primary-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}`}
+                    className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${activeCategory === cat ? 'bg-amber-500 text-zinc-950' : 'bg-white/70 text-slate-700 hover:bg-amber-100 dark:bg-zinc-900/60 dark:text-zinc-200 dark:hover:bg-zinc-800'}`}
                   >
                     {cat}
                   </button>
@@ -396,7 +371,7 @@ const AboutPage: React.FC = () => {
                   value={skillSearch}
                   onChange={(e) => setSkillSearch(e.target.value)}
                   placeholder="Search skills..."
-                  className="w-full md:w-96 px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                  className="w-full rounded-lg border border-amber-300/25 bg-white/80 px-3 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:bg-slate-900/75 dark:text-slate-100 dark:placeholder:text-slate-400 md:w-96"
                 />
               </div>
             </div>
@@ -412,10 +387,10 @@ const AboutPage: React.FC = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="rounded-2xl border border-dashed border-gray-300 dark:border-gray-700 p-6 text-center bg-white/50 dark:bg-gray-900/30"
+                      className="rounded-2xl border border-dashed border-amber-300/30 bg-white/70 p-6 text-center dark:bg-zinc-900/60"
                     >
                       {/* Intentionally omit the "No matches found" headline to keep it friendly */}
-                      <div className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                      <div className="mb-4 text-sm text-slate-700 dark:text-slate-300">
                         {skillSearch.trim() ? (
                           <>
                             {(() => {
@@ -433,7 +408,7 @@ const AboutPage: React.FC = () => {
                           {roadmapSkills
                             .filter(s => !skillSearch || s.toLowerCase().includes(skillSearch.toLowerCase()))
                             .map(s => (
-                              <span key={s} className="px-3 py-1 rounded-full text-xs font-medium bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-300 border border-primary-200 dark:border-primary-700">
+                              <span key={s} className="rounded-full border border-amber-300/30 bg-amber-100/70 px-3 py-1 text-xs font-medium text-amber-900 dark:bg-amber-100/10 dark:text-amber-100">
                                 {s}
                               </span>
                             ))}
@@ -441,7 +416,7 @@ const AboutPage: React.FC = () => {
                       </div>
                       <button
                         onClick={() => { setSkillSearch(''); setShowAll(false); }}
-                        className="px-4 py-2 rounded-full bg-primary-600 text-white text-sm hover:bg-primary-700"
+                        className="rounded-full bg-amber-700 px-4 py-2 text-sm text-white hover:bg-amber-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
                       >
                         Clear search
                       </button>
@@ -452,21 +427,10 @@ const AboutPage: React.FC = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                       transition={{ duration: 0.4 }}
-                      className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+                      className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-4 md:gap-6"
                     >
                       {visible.map((skill, index) => (
-                        <motion.div
-                          key={skill}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
-                          transition={{ duration: 0.25, delay: index * 0.02 }}
-                          className="group bg-white dark:bg-gray-800 p-3 rounded-xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:border-primary-200 dark:hover:border-primary-700"
-                        >
-                          <div className="flex items-center">
-                            <CheckCircle className="text-primary-500 mr-2 h-4 w-4 flex-shrink-0 group-hover:scale-110 transition-transform duration-300" />
-                            <span className="text-gray-800 dark:text-gray-200 text-sm font-medium">{skill}</span>
-                          </div>
-                        </motion.div>
+                        <SkillIcon key={skill} skillName={skill} index={index} />
                       ))}
                     </motion.div>
                   )}
@@ -474,7 +438,7 @@ const AboutPage: React.FC = () => {
                     <div className="flex justify-center mt-6">
                       <button
                         onClick={() => setShowAll(!showAll)}
-                        className="px-5 py-2 rounded-full text-sm font-medium bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700"
+                        className="rounded-full border border-amber-300/30 bg-white/70 px-5 py-2 text-sm font-medium text-zinc-800 hover:bg-amber-100 dark:bg-zinc-900/70 dark:text-zinc-100 dark:hover:bg-zinc-800"
                       >
                         {showAll ? 'Show less' : `Show more (${filtered.length - 12})`}
                       </button>
@@ -495,20 +459,20 @@ const AboutPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700"
+                  className="glass-card group p-8 transition-all duration-300 hover:shadow-[0_16px_46px_rgba(139,107,46,0.3)]"
                 >
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                      <GraduationCap className="text-primary-600 dark:text-primary-400 h-6 w-6" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                      <GraduationCap className="text-amber-700 dark:text-amber-300 h-6 w-6" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-1">{edu.degree}</h3>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium mb-2">{edu.institution}</p>
-                      <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm mb-3">
+                      <h3 className="mb-1 text-xl font-bold text-slate-900 dark:text-white">{edu.degree}</h3>
+                      <p className="mb-2 font-medium text-amber-700 dark:text-amber-200">{edu.institution}</p>
+                      <div className="mb-3 flex items-center text-sm text-slate-700 dark:text-slate-300">
                         <Calendar className="mr-2 h-4 w-4" />
                         <span>{edu.year}</span>
                   </div>
-                      <p className="text-gray-700 dark:text-gray-300">{edu.description}</p>
+                      <p className="text-slate-700 dark:text-slate-300">{edu.description}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -526,19 +490,19 @@ const AboutPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: index * 0.05 }}
-                  className="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700"
+                  className="glass-card group p-8 transition-all duration-300 hover:shadow-[0_16px_46px_rgba(139,107,46,0.3)]"
                 >
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-accent-100 to-accent-200 dark:from-accent-900/30 dark:to-accent-800/30 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                      <BookOpen className="text-accent-600 dark:text-accent-400 h-6 w-6" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                      <BookOpen className="text-amber-700 dark:text-amber-300 h-6 w-6" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-2">{pub.title}</h3>
-                      <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm mb-3">
+                      <h3 className="mb-2 text-lg font-bold text-slate-900 dark:text-white">{pub.title}</h3>
+                      <div className="mb-3 flex items-center text-sm text-slate-700 dark:text-slate-300">
                         <Calendar className="mr-2 h-4 w-4" />
                         <span>{pub.date}</span>
                       </div>
-                      <div className="text-gray-700 dark:text-gray-300 text-sm">{pub.description}</div>
+                      <div className="text-sm text-slate-700 dark:text-slate-300">{pub.description}</div>
                     </div>
                   </div>
                 </motion.div>
@@ -549,7 +513,7 @@ const AboutPage: React.FC = () => {
           {/* Certifications Section */}
           <div className="mb-20">
             <SectionTitle title="Certifications" subtitle="Professional Credentials" />
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700">
+            <div className="glass-card p-8">
               <ul className="space-y-3 mb-6">
               {certifications.map((cert, idx) => (
                   <motion.li 
@@ -557,9 +521,9 @@ const AboutPage: React.FC = () => {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.3, delay: idx * 0.05 }}
-                    className="flex items-center text-gray-700 dark:text-gray-300"
+                    className="flex items-center text-slate-700 dark:text-slate-200"
                   >
-                    <CheckCircle className="text-primary-500 mr-3 h-5 w-5 flex-shrink-0" />
+                    <CheckCircle className="text-amber-600 mr-3 h-5 w-5 flex-shrink-0" />
                     {cert}
                   </motion.li>
               ))}
@@ -574,7 +538,7 @@ const AboutPage: React.FC = () => {
                 href="https://drive.google.com/drive/folders/1rwxgJuE1z3FEStHd3KbxKuhsrtSPYWjl"
                 target="_blank"
                 rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:underline text-primary-600 hover:text-primary-800 dark:hover:text-primary-400 transition-colors duration-300"
+                  className="flex items-center gap-2 text-amber-700 transition-colors duration-300 hover:text-amber-800 hover:underline dark:text-amber-200 dark:hover:text-amber-100"
               >
                 <img
                   src="https://ssl.gstatic.com/docs/doclist/images/drive_2022q3_32dp.png"
@@ -598,20 +562,20 @@ const AboutPage: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
-                  className="group bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700"
+                  className="glass-card group p-8 transition-all duration-300 hover:shadow-[0_16px_46px_rgba(139,107,46,0.3)]"
                 >
                   <div className="flex items-start">
-                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-accent-100 to-accent-200 dark:from-accent-900/30 dark:to-accent-800/30 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
-                      <Award className="text-accent-600 dark:text-accent-400 h-6 w-6" />
+                    <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-xl flex items-center justify-center mr-4 group-hover:scale-110 transition-transform duration-300">
+                      <Award className="text-amber-700 dark:text-amber-300 h-6 w-6" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100 mb-1">{extra.title}</h3>
-                      <p className="text-primary-600 dark:text-primary-400 font-medium mb-2">{extra.org}</p>
-                      <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm mb-3">
+                      <h3 className="mb-1 text-lg font-bold text-slate-900 dark:text-white">{extra.title}</h3>
+                      <p className="mb-2 font-medium text-amber-700 dark:text-amber-200">{extra.org}</p>
+                      <div className="mb-3 flex items-center text-sm text-slate-700 dark:text-slate-300">
                         <Calendar className="mr-2 h-4 w-4" />
                         <span>{extra.period}</span>
                       </div>
-                      <p className="text-gray-700 dark:text-gray-300 text-sm">{extra.description}</p>
+                      <p className="text-sm text-slate-700 dark:text-slate-300">{extra.description}</p>
                     </div>
                   </div>
                 </motion.div>
@@ -625,3 +589,4 @@ const AboutPage: React.FC = () => {
 };
 
 export default AboutPage;
+

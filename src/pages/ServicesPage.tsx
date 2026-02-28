@@ -24,7 +24,7 @@ const ServicesPage: React.FC = () => {
         />
       </Helmet>
 
-      <div className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="page-shell">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle 
             title="Services I Offer" 
@@ -33,7 +33,7 @@ const ServicesPage: React.FC = () => {
           />
 
           <div className="max-w-4xl mx-auto text-center mb-16">
-            <p className="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+            <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">
               I provide end-to-end services to help businesses establish a strong digital presence, 
               leverage AI technologies, and achieve their technical goals. Each service is customized 
               to meet your unique requirements and challenges.
@@ -57,26 +57,26 @@ const ServicesPage: React.FC = () => {
                   y: -8,
                   transition: { duration: 0.3 }
                 }}
-                className="group relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden border border-gray-100 dark:border-gray-700"
+                className="glass-card group relative overflow-hidden transition-all duration-300 hover:shadow-[0_16px_46px_rgba(139,107,46,0.3)]"
               >
                 {/* Gradient overlay on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-50 to-transparent dark:from-primary-900/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-amber-200/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
                 
                 <div className="relative p-8">
                   {/* Icon with background */}
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
-                    <div className="text-primary-600 dark:text-primary-400 group-hover:text-primary-700 dark:group-hover:text-primary-300 transition-colors duration-300">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 rounded-2xl mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <div className="text-amber-700 dark:text-amber-300 group-hover:text-amber-800 dark:group-hover:text-amber-200 transition-colors duration-300">
                       {service.icon}
                     </div>
                   </div>
 
                   {/* Title */}
-                  <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-gray-100 group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors duration-300">
+                  <h3 className="mb-3 text-xl font-bold text-slate-900 transition-colors duration-300 group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-200">
                     {service.title}
                   </h3>
 
                   {/* Description */}
-                  <p className="text-gray-600 dark:text-gray-300 mb-6 leading-relaxed">
+                  <p className="mb-6 leading-relaxed text-slate-700 dark:text-slate-300">
                     {service.description}
                   </p>
 
@@ -90,8 +90,8 @@ const ServicesPage: React.FC = () => {
                         animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -10 }}
                         transition={{ duration: 0.4, delay: (index * 0.1) + (idx * 0.05) }}
                       >
-                        <CheckCircle className="w-5 h-5 text-primary-500 mr-3 mt-0.5 flex-shrink-0" />
-                        <span className="text-gray-700 dark:text-gray-300 text-sm">{feature}</span>
+                        <CheckCircle className="w-5 h-5 text-amber-600 mr-3 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-slate-700 dark:text-slate-300">{feature}</span>
                       </motion.li>
                     ))}
                   </ul>
@@ -103,7 +103,7 @@ const ServicesPage: React.FC = () => {
                   >
                     <Button 
                       to="/contact" 
-                      className="w-full bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group-hover:shadow-primary-500/25"
+                      className="w-full bg-amber-700 text-white hover:bg-amber-800 dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
                     >
                       <span>Get Started</span>
                       <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-300" />
@@ -115,16 +115,16 @@ const ServicesPage: React.FC = () => {
           </motion.div>
 
           {/* Process Section */}
-          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 md:p-12 mb-20 border border-gray-100 dark:border-gray-700">
+          <div className="section-panel mb-20 rounded-2xl p-8 md:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900 dark:text-gray-100">My Development Process</h2>
-                <p className="text-gray-700 dark:text-gray-300 mb-8 text-lg leading-relaxed">
+                <h2 className="mb-6 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">My Development Process</h2>
+                <p className="mb-8 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
                   I follow a structured, agile approach to ensure each project is completed efficiently and exceeds expectations. 
                   My process is designed to keep you involved at every stage while delivering results that drive real business value.
                 </p>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button to="/contact" size="lg" className="bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600">
+                  <Button to="/contact" size="lg" className="bg-gradient-to-r from-amber-700 to-amber-600 hover:from-amber-800 hover:to-amber-700">
                     Start a Project
                   </Button>
                 </motion.div>
@@ -136,7 +136,7 @@ const ServicesPage: React.FC = () => {
                   animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
                 >
-                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 text-primary-600 dark:text-primary-400 font-bold text-lg mr-6">
+                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 text-amber-700 dark:text-amber-300 font-bold text-lg mr-6">
                     1
                   </div>
                   <div>
@@ -150,7 +150,7 @@ const ServicesPage: React.FC = () => {
                   animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
                   transition={{ duration: 0.5, delay: 0.4 }}
                 >
-                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 text-primary-600 dark:text-primary-400 font-bold text-lg mr-6">
+                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 text-amber-700 dark:text-amber-300 font-bold text-lg mr-6">
                     2
                   </div>
                   <div>
@@ -164,7 +164,7 @@ const ServicesPage: React.FC = () => {
                   animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
                   transition={{ duration: 0.5, delay: 0.6 }}
                 >
-                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-primary-100 to-primary-200 dark:from-primary-900/30 dark:to-primary-800/30 text-primary-600 dark:text-primary-400 font-bold text-lg mr-6">
+                  <div className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/25 dark:to-amber-800/25 text-amber-700 dark:text-amber-300 font-bold text-lg mr-6">
                     3
                   </div>
                   <div>
@@ -177,8 +177,8 @@ const ServicesPage: React.FC = () => {
           </div>
 
           {/* FAQ Section */}
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 md:p-12 mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-900 dark:text-gray-100">Frequently Asked Questions</h2>
+          <div className="section-panel mb-16 rounded-2xl p-8 md:p-12">
+            <h2 className="mb-12 text-center text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">Frequently Asked Questions</h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <motion.div 

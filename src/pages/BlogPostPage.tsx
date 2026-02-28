@@ -75,19 +75,19 @@ const BlogPostPage: React.FC = () => {
         <meta name="description" content={post.excerpt} />
       </Helmet>
 
-      <div className="pt-24 pb-16 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="page-shell">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <Link to="/blog" className="inline-flex items-center text-primary-600 hover:text-primary-800 mb-8">
+            <Link to="/blog" className="mb-8 inline-flex items-center text-sky-700 hover:text-sky-900 dark:text-cyan-300 dark:hover:text-cyan-200">
               <ArrowLeft className="h-4 w-4 mr-1" />
               Back to Blog
             </Link>
 
-            <div className="bg-white rounded-xl shadow-md overflow-hidden mb-12">
+            <div className="glass-card mb-12 overflow-hidden rounded-xl shadow-md">
               <img
                 src={post.image}
                 alt={post.title}
@@ -95,7 +95,7 @@ const BlogPostPage: React.FC = () => {
               />
               <div className="p-6 md:p-8">
                 <div className="flex flex-wrap items-center text-sm text-gray-500 mb-4 gap-3">
-                  <span className="bg-primary-100 text-primary-800 px-3 py-1 rounded-full">
+                  <span className="rounded-full bg-sky-100 px-3 py-1 text-sky-800 dark:bg-cyan-100/10 dark:text-cyan-100">
                     {post.category}
                   </span>
                   <span className="flex items-center">
@@ -108,15 +108,15 @@ const BlogPostPage: React.FC = () => {
                   </span>
                 </div>
 
-                <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                <h1 className="mb-4 text-3xl font-bold text-slate-900 dark:text-white md:text-4xl">
                   {post.title}
                 </h1>
                 
                 <div className="flex items-center mb-6">
-                  <Tag className="h-4 w-4 text-gray-500 mr-2" />
+                  <Tag className="mr-2 h-4 w-4 text-slate-500 dark:text-slate-400" />
                   <div className="flex flex-wrap gap-2">
                     {post.tags.map((tag, idx) => (
-                      <span key={idx} className="text-sm text-gray-600">
+                      <span key={idx} className="text-sm text-slate-700 dark:text-slate-300">
                         {tag}
                         {idx < post.tags.length - 1 && ','}
                       </span>
@@ -124,9 +124,9 @@ const BlogPostPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mb-6 border-t border-gray-100 pt-6">
+                <div className="mb-6 border-t border-sky-200/60 pt-6 dark:border-cyan-200/20">
                   <div className="flex justify-end mb-8">
-                    <button className="flex items-center text-gray-500 hover:text-primary-600 transition-colors">
+                    <button className="flex items-center text-slate-500 transition-colors hover:text-sky-700 dark:text-slate-300 dark:hover:text-cyan-200">
                       <Share2 className="h-5 w-5 mr-1" />
                       <span>Share</span>
                     </button>
@@ -152,7 +152,7 @@ const BlogPostPage: React.FC = () => {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.3, delay: index * 0.1 }}
-                      className="bg-white rounded-lg shadow-sm overflow-hidden"
+                      className="glass-card overflow-hidden rounded-lg shadow-sm"
                     >
                       <Link to={`/blog/${relatedPost.id}`} className="block overflow-hidden">
                         <img
@@ -162,10 +162,10 @@ const BlogPostPage: React.FC = () => {
                         />
                       </Link>
                       <div className="p-4">
-                        <span className="text-xs text-gray-500">{relatedPost.date}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">{relatedPost.date}</span>
                         <Link
                           to={`/blog/${relatedPost.id}`}
-                          className="block mt-2 text-lg font-semibold text-gray-900 hover:text-primary-600 transition-colors"
+                          className="mt-2 block text-lg font-semibold text-slate-900 transition-colors hover:text-sky-700 dark:text-white dark:hover:text-cyan-300"
                         >
                           {relatedPost.title}
                         </Link>

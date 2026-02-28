@@ -73,7 +73,7 @@ const PortfolioPage: React.FC = () => {
         />
       </Helmet>
 
-      <div className="pt-24 pb-20 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800">
+      <div className="page-shell">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <SectionTitle 
             title="My Portfolio" 
@@ -106,8 +106,8 @@ const PortfolioPage: React.FC = () => {
                 <button
                   className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
                     selectedCategory === category
-                      ? 'bg-primary-600 text-white shadow-md'
-                      : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                      ? 'bg-sky-600 text-white shadow-md dark:bg-cyan-500 dark:text-slate-950'
+                      : 'bg-white/70 text-slate-700 hover:bg-sky-100 dark:bg-slate-900/70 dark:text-slate-200 dark:hover:bg-slate-800'
                   }`}
                   onClick={() => setSelectedCategory(category)}
                 >
@@ -139,7 +139,7 @@ const PortfolioPage: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="fixed inset-0 bg-black bg-opacity-80 z-50 flex items-center justify-center p-4 overflow-y-auto"
+                className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-slate-950/75 p-4 backdrop-blur-sm"
                 onClick={closeProject}
               >
                 <motion.div
@@ -147,11 +147,11 @@ const PortfolioPage: React.FC = () => {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 20, scale: 0.9 }}
                   transition={{ duration: 0.3 }}
-                  className="bg-white rounded-xl max-w-5xl w-full max-h-[90vh] overflow-y-auto"
+                  className="glass-card max-h-[90vh] w-full max-w-5xl overflow-y-auto"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <div className="relative">
-                    <div className="relative h-72 sm:h-96 bg-gray-200 overflow-hidden">
+                    <div className="relative h-72 overflow-hidden bg-slate-200 sm:h-96 dark:bg-slate-800">
                       <img
                         src={selectedProject.images[currentImageIndex]}
                         alt={selectedProject.title}
@@ -164,7 +164,7 @@ const PortfolioPage: React.FC = () => {
                           {selectedProject.images.map((_, idx) => (
                             <button
                               key={idx}
-                              className={`w-2 h-2 rounded-full ${
+                              className={`h-2 w-2 rounded-full ${
                                 currentImageIndex === idx ? 'bg-white' : 'bg-white/50'
                               }`}
                               onClick={(e) => {
@@ -181,7 +181,7 @@ const PortfolioPage: React.FC = () => {
                       {selectedProject.images.length > 1 && (
                         <>
                           <button
-                            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full backdrop-blur-sm"
+                            className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm hover:bg-black/50"
                             onClick={(e) => {
                               e.stopPropagation();
                               prevImage();
@@ -193,7 +193,7 @@ const PortfolioPage: React.FC = () => {
                             </svg>
                           </button>
                           <button
-                            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full backdrop-blur-sm"
+                            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm hover:bg-black/50"
                             onClick={(e) => {
                               e.stopPropagation();
                               nextImage();
@@ -209,7 +209,7 @@ const PortfolioPage: React.FC = () => {
                     </div>
                     
                     <button
-                      className="absolute top-4 right-4 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full backdrop-blur-sm"
+                      className="absolute right-4 top-4 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm hover:bg-black/50"
                       onClick={closeProject}
                       aria-label="Close modal"
                     >
@@ -218,7 +218,7 @@ const PortfolioPage: React.FC = () => {
                   </div>
                   
                   <div className="p-6 sm:p-8">
-                    <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                    <h2 className="mb-2 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                       {selectedProject.title}
                     </h2>
                     
@@ -226,7 +226,7 @@ const PortfolioPage: React.FC = () => {
                       {selectedProject.tags.map((tag, idx) => (
                         <span
                           key={idx}
-                          className="text-xs px-2 py-1 bg-gray-100 text-gray-700 rounded-full"
+                          className="rounded-full bg-sky-100 px-2 py-1 text-xs text-sky-800 dark:bg-cyan-100/10 dark:text-cyan-100"
                         >
                           {tag}
                         </span>
@@ -235,40 +235,40 @@ const PortfolioPage: React.FC = () => {
                     
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                       <div className="md:col-span-2">
-                        <h3 className="text-lg font-semibold mb-3 text-gray-900">Overview</h3>
-                        <p className="text-gray-700 mb-6">{selectedProject.description}</p>
+                        <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Overview</h3>
+                        <p className="mb-6 text-slate-700 dark:text-slate-300">{selectedProject.description}</p>
                         
-                        <h3 className="text-lg font-semibold mb-3 text-gray-900">Objectives</h3>
-                        <p className="text-gray-700 mb-6">{selectedProject.objectives}</p>
+                        <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Objectives</h3>
+                        <p className="mb-6 text-slate-700 dark:text-slate-300">{selectedProject.objectives}</p>
                         
-                        <h3 className="text-lg font-semibold mb-3 text-gray-900">Outcome</h3>
-                        <p className="text-gray-700 mb-6">{selectedProject.outcome}</p>
+                        <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Outcome</h3>
+                        <p className="mb-6 text-slate-700 dark:text-slate-300">{selectedProject.outcome}</p>
                         
-                        <h3 className="text-lg font-semibold mb-3 text-gray-900">Key Features</h3>
-                        <ul className="list-disc pl-5 text-gray-700 mb-6 space-y-1">
+                        <h3 className="mb-3 text-lg font-semibold text-slate-900 dark:text-white">Key Features</h3>
+                        <ul className="mb-6 list-disc space-y-1 pl-5 text-slate-700 dark:text-slate-300">
                           {selectedProject.features.map((feature, idx) => (
                             <li key={idx}>{feature}</li>
                           ))}
                         </ul>
                       </div>
                       
-                      <div className="bg-gray-50 p-6 rounded-lg">
-                        <h3 className="text-lg font-semibold mb-4 text-gray-900">Project Details</h3>
+                      <div className="rounded-lg border border-sky-300/35 bg-sky-50/70 p-6 dark:border-cyan-200/20 dark:bg-slate-900/70">
+                        <h3 className="mb-4 text-lg font-semibold text-slate-900 dark:text-white">Project Details</h3>
                         
                         <div className="space-y-4">
                           <div>
-                            <p className="text-sm text-gray-500">Client</p>
-                            <p className="font-medium text-gray-900">{selectedProject.client}</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">Client</p>
+                            <p className="font-medium text-slate-900 dark:text-slate-100">{selectedProject.client}</p>
                           </div>
                           
                           <div>
-                            <p className="text-sm text-gray-500">Year</p>
-                            <p className="font-medium text-gray-900">{selectedProject.year}</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">Year</p>
+                            <p className="font-medium text-slate-900 dark:text-slate-100">{selectedProject.year}</p>
                           </div>
                           
                           <div>
-                            <p className="text-sm text-gray-500">Role</p>
-                            <p className="font-medium text-gray-900">{selectedProject.role}</p>
+                            <p className="text-sm text-slate-500 dark:text-slate-400">Role</p>
+                            <p className="font-medium text-slate-900 dark:text-slate-100">{selectedProject.role}</p>
                           </div>
                           
                           {selectedProject.link && (

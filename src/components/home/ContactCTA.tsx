@@ -10,10 +10,10 @@ const ContactCTA: React.FC = () => {
   });
 
   return (
-    <section className="py-20 bg-gradient-to-r from-primary-600 to-secondary-700 text-white relative overflow-hidden">
+    <section className="relative overflow-hidden py-20">
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -right-40 -bottom-40 w-80 h-80 bg-white rounded-full opacity-10"></div>
-        <div className="absolute -left-20 top-20 w-60 h-60 bg-white rounded-full opacity-10"></div>
+        <div className="absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-cyan-300/15 blur-2xl"></div>
+        <div className="absolute -left-20 top-20 h-60 w-60 rounded-full bg-sky-300/15 blur-2xl"></div>
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -22,16 +22,16 @@ const ContactCTA: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5 }}
-          className="text-center max-w-3xl mx-auto"
+          className="section-panel mx-auto max-w-3xl p-8 text-center md:p-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Start Your Next Project?</h2>
-          <p className="text-lg md:text-xl text-white/80 mb-8">
+          <h2 className="mb-6 text-3xl font-bold md:text-4xl">Ready to Start Your Next Project?</h2>
+          <p className="mb-8 text-lg text-slate-300 md:text-xl">
             Let's work together to create something amazing. Contact me today to discuss your project needs and how I can help bring your vision to life.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Button
               to="/contact"
-              className="bg-white/30 text-black hover:bg-gray-100 backdrop-blur-sm"
+              className="bg-cyan-500 text-slate-950 hover:bg-cyan-400"
               size="lg"
             >
               Get in Touch
@@ -39,7 +39,7 @@ const ContactCTA: React.FC = () => {
             <Button
               to="/portfolio"
               variant="outline"
-              className="border-white text-white hover:bg-white/10"
+              className="border-cyan-300/70 text-cyan-100 hover:bg-cyan-100/10"
               size="lg"
             >
               View My Work

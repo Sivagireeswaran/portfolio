@@ -29,13 +29,13 @@ const Button: React.FC<ButtonProps> = ({
   external = false,
   icon,
 }) => {
-  const baseClasses = 'inline-flex items-center justify-center font-medium transition-all rounded focus:outline-none';
+  const baseClasses = 'inline-flex items-center justify-center font-semibold transition-all rounded-xl focus:outline-none';
   
   const variantClasses = {
-    primary: 'bg-primary-600 hover:bg-primary-700 text-white shadow-sm',
+    primary: 'bg-sky-600 hover:bg-sky-700 dark:bg-cyan-500 dark:hover:bg-cyan-400 text-white dark:text-slate-950 shadow-lg shadow-sky-500/25 dark:shadow-cyan-500/30',
     secondary: 'bg-secondary-600 hover:bg-secondary-700 text-white shadow-sm',
-    outline: 'bg-transparent border-2 border-primary-600 hover:bg-primary-50 text-primary-600',
-    text: 'bg-transparent hover:bg-gray-100 text-primary-600',
+    outline: 'bg-transparent border-2 border-sky-500/70 text-sky-700 hover:bg-sky-100 dark:border-cyan-300/60 dark:text-cyan-100 dark:hover:bg-cyan-100/10',
+    text: 'bg-transparent text-sky-700 hover:bg-sky-100 dark:text-cyan-200 dark:hover:bg-cyan-100/10',
   };
   
   const sizeClasses = {

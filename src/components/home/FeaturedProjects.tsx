@@ -16,7 +16,7 @@ const FeaturedProjects: React.FC = () => {
   const featuredProjects = projects.slice(0, 3);
 
   return (
-    <section id="featured-projects" className="py-20 bg-white dark:bg-gray-900">
+    <section id="featured-projects" className="py-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <SectionTitle 
           title="Featured Projects"

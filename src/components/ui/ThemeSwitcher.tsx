@@ -32,7 +32,7 @@ const ThemeSwitcher: React.FC = () => {
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={toggleTheme}
-      className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+      className="rounded-full p-2 transition-colors hover:bg-sky-100 dark:hover:bg-slate-800"
       aria-label={`Switch to ${theme === 'dark' ? 'light' : theme === 'light' ? 'system' : 'dark'} theme`}
     >
       {getThemeIcon()}

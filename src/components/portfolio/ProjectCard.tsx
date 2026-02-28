@@ -16,7 +16,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
       whileHover={{ y: -4 }}
-      className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100/60 dark:border-gray-700/60"
+      className="glass-card group overflow-hidden transition-all duration-300 hover:shadow-[0_16px_46px_rgba(2,132,199,0.32)]"
     >
       <div className="relative overflow-hidden">
         <div className="relative">
@@ -26,7 +26,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
           />
           {/* Fixed overlay gradient */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent dark:bg-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end">
+          <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 transition-all duration-300 group-hover:opacity-100">
   <div className="p-4 w-full transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
     <div className="flex flex-wrap gap-2 mb-2">
       {project.tags.slice(0, 3).map((tag, idx) => (
@@ -58,12 +58,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           {project.description}
         </p>
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-500 dark:text-gray-400">
+          <span className="text-sm text-slate-300">
             {project.year}
           </span>
           <Link
             to={`/portfolio#${project.id}`}
-            className="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 text-sm font-medium transition-colors"
+            className="text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200"
           >
             Read More
           </Link>

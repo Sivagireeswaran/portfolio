@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,6 +8,7 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
+    --brand-ring: 165 127 58;
   }
 
   .dark {
@@ -18,59 +21,85 @@
   }
 
   body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    @apply font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(165, 127, 58, 0.08), transparent 34%),
+      radial-gradient(circle at 85% 25%, rgba(28, 31, 38, 0.08), transparent 30%);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: rgba(165, 127, 58, 0.24);
+    color: #1c1f26;
   }
 }
 
-/* Apply transitions to all elements */
 * {
   @apply transition-colors duration-200;
 }
 
-/* Ensure proper dark mode for all elements */
-.dark * {
-  @apply dark:text-gray-100;
-}
+@layer components {
+  .app-shell {
+    @apply relative min-h-screen text-slate-900;
+    background: linear-gradient(155deg, #fffcf6 0%, #f5f2ea 46%, #ede7da 100%);
+  }
 
-/* Specific dark mode overrides */
-.dark .bg-white {
-  @apply bg-gray-900;
-}
+  .dark .app-shell {
+    @apply text-slate-100;
+    background: linear-gradient(155deg, #0b0d12 0%, #0f1115 46%, #1c1f26 100%);
+  }
 
-.dark .bg-gray-50 {
-  @apply bg-gray-900;
-}
+  .app-shell::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(200, 169, 107, 0.11), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(28, 31, 38, 0.09), transparent 30%),
+      linear-gradient(rgba(139, 107, 46, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 107, 46, 0.06) 1px, transparent 1px);
+    background-size: auto, auto, 52px 52px, 52px 52px;
+    z-index: 0;
+  }
 
-.dark .bg-gray-100 {
-  @apply bg-gray-800;
-}
+  .dark .app-shell::before {
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(200, 169, 107, 0.16), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(245, 242, 234, 0.07), transparent 30%),
+      linear-gradient(rgba(200, 169, 107, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 169, 107, 0.05) 1px, transparent 1px);
+  }
 
-.dark .text-gray-900 {
-  @apply text-gray-100;
-}
+  .page-shell {
+    @apply relative z-10 pt-24 pb-20;
+  }
 
-.dark .border-gray-200 {
-  @apply border-gray-700;
-}
+  .section-panel {
+    @apply rounded-3xl border border-amber-300/35 bg-amber-50/80 shadow-[0_12px_42px_rgba(139,107,46,0.12)] backdrop-blur-md dark:border-amber-200/20 dark:bg-zinc-900/80 dark:shadow-[0_12px_42px_rgba(0,0,0,0.5)];
+  }
 
-.dark .hover\:bg-gray-100:hover {
-  @apply hover:bg-gray-800;
-}
+  .glass-card {
+    @apply rounded-2xl border border-amber-300/35 bg-amber-50/90 text-zinc-800 shadow-[0_12px_30px_rgba(139,107,46,0.1)] backdrop-blur-md dark:border-amber-200/25 dark:bg-zinc-900/80 dark:text-amber-50 dark:shadow-[0_12px_30px_rgba(0,0,0,0.5)];
+  }
 
-/* Ensure proper contrast in dark mode */
-.dark .text-gray-700 {
-  @apply text-gray-300;
-}
+  .chip {
+    @apply rounded-full border border-amber-300/45 bg-amber-50/90 px-4 py-2 text-sm font-medium text-amber-800 dark:border-amber-200/30 dark:bg-amber-100/10 dark:text-amber-100;
+  }
 
-.dark .text-gray-600 {
-  @apply text-gray-400;
-}
+  .muted-text {
+    @apply text-slate-600 dark:text-slate-300;
+  }
 
-/* Ensure proper hover states in dark mode */
-.dark .hover\:text-gray-900:hover {
-  @apply hover:text-gray-100;
-}
-
-.dark .hover\:bg-gray-50:hover {
-  @apply hover:bg-gray-800;
+  .heading-gradient {
+    @apply bg-gradient-to-r from-zinc-900 via-amber-700 to-amber-900 bg-clip-text text-transparent dark:from-amber-50 dark:via-amber-300 dark:to-amber-200;
+  }
 }

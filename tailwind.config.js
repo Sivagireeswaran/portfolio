@@ -61,8 +61,14 @@ export default {
         },
       },
       fontFamily: {
+        display: [
+          'Sora',
+          'ui-sans-serif',
+          'system-ui',
+          'sans-serif',
+        ],
         sans: [
-          'Inter',
+          'Manrope',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',
