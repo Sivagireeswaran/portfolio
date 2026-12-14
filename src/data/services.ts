@@ -3,8 +3,6 @@ import {
   Code, 
   MessageSquare, 
   Package, 
-  Globe, 
-  BarChart2, 
   Database,
   Cpu,
   Zap

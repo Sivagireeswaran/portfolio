@@ -3,6 +3,8 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import IntroLoader from '../interaction/IntroLoader';
+import CursorCompanion from '../interaction/CursorCompanion';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -33,6 +35,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
   return (
     <div className="app-shell flex min-h-screen flex-col transition-colors duration-200">
+      <IntroLoader />
+      <CursorCompanion />
       <Navbar />
       <main className="flex-grow">
         <AnimatePresence mode="wait">
