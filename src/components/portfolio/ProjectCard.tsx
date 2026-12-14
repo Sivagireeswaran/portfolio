@@ -57,10 +57,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
           {project.description}
         </p>
-        <div className="flex justify-between items-center">
-          <span className="text-sm text-slate-300">
-            {project.year}
-          </span>
+        <div className="flex justify-end items-center">
           <Link
             to={`/portfolio#${project.id}`}
             className="text-sm font-medium text-cyan-300 transition-colors hover:text-cyan-200"

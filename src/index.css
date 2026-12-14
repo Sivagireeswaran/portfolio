@@ -1,105 +1,38 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-    --brand-ring: 165 127 58;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-  }
-
-  html {
-    @apply antialiased;
-  }
-
-  body {
-    @apply font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(165, 127, 58, 0.08), transparent 34%),
-      radial-gradient(circle at 85% 25%, rgba(28, 31, 38, 0.08), transparent 30%);
-    min-height: 100vh;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
-    letter-spacing: -0.02em;
-  }
-
-  ::selection {
-    background: rgba(165, 127, 58, 0.24);
-    color: #1c1f26;
-  }
-}
-
-* {
-  @apply transition-colors duration-200;
-}
-
-@layer components {
-  .app-shell {
-    @apply relative min-h-screen text-slate-900;
-    background: linear-gradient(155deg, #fffcf6 0%, #f5f2ea 46%, #ede7da 100%);
-  }
-
-  .dark .app-shell {
-    @apply text-slate-100;
-    background: linear-gradient(155deg, #0b0d12 0%, #0f1115 46%, #1c1f26 100%);
-  }
-
-  .app-shell::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(circle at 20% 15%, rgba(200, 169, 107, 0.11), transparent 28%),
-      radial-gradient(circle at 80% 20%, rgba(28, 31, 38, 0.09), transparent 30%),
-      linear-gradient(rgba(139, 107, 46, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139, 107, 46, 0.06) 1px, transparent 1px);
-    background-size: auto, auto, 52px 52px, 52px 52px;
-    z-index: 0;
-  }
-
-  .dark .app-shell::before {
-    background-image:
-      radial-gradient(circle at 20% 15%, rgba(200, 169, 107, 0.16), transparent 28%),
-      radial-gradient(circle at 80% 20%, rgba(245, 242, 234, 0.07), transparent 30%),
-      linear-gradient(rgba(200, 169, 107, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(200, 169, 107, 0.05) 1px, transparent 1px);
-  }
-
-  .page-shell {
-    @apply relative z-10 pt-24 pb-20;
-  }
-
-  .section-panel {
-    @apply rounded-3xl border border-amber-300/35 bg-amber-50/80 shadow-[0_12px_42px_rgba(139,107,46,0.12)] backdrop-blur-md dark:border-amber-200/20 dark:bg-zinc-900/80 dark:shadow-[0_12px_42px_rgba(0,0,0,0.5)];
-  }
-
-  .glass-card {
-    @apply rounded-2xl border border-amber-300/35 bg-amber-50/90 text-zinc-800 shadow-[0_12px_30px_rgba(139,107,46,0.1)] backdrop-blur-md dark:border-amber-200/25 dark:bg-zinc-900/80 dark:text-amber-50 dark:shadow-[0_12px_30px_rgba(0,0,0,0.5)];
-  }
-
-  .chip {
-    @apply rounded-full border border-amber-300/45 bg-amber-50/90 px-4 py-2 text-sm font-medium text-amber-800 dark:border-amber-200/30 dark:bg-amber-100/10 dark:text-amber-100;
-  }
-
-  .muted-text {
-    @apply text-slate-600 dark:text-slate-300;
-  }
-
-  .heading-gradient {
-    @apply bg-gradient-to-r from-zinc-900 via-amber-700 to-amber-900 bg-clip-text text-transparent dark:from-amber-50 dark:via-amber-300 dark:to-amber-200;
-  }
-}
+:root { --paper:#f6f5f1; --surface:#fffefa; --ink:#14211d; --muted:#53635c; --line:#d7dfd8; --accent:#176f56; --soft:#e8f0e9; }
+.dark { --paper:#101a17; --surface:#1a2722; --ink:#f3f6f1; --muted:#bacbc0; --line:#35483d; --accent:#87dfb1; --soft:#22392e; }
+html { scroll-behavior:smooth; }
+body { margin:0; min-width:320px; background:var(--paper); color:var(--ink); font-family:Manrope,sans-serif; }
+h1,h2,h3,h4 { font-family:Sora,sans-serif; letter-spacing:-.045em; }
+::selection { background:#b7e6cc; color:#14211d; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.app-shell { min-height:100vh; background:var(--paper); color:var(--ink); }
+.app-shell::before { display:none; }
+.page-shell { padding-top:8rem; padding-bottom:6rem; }
+.container { max-width:1200px; }
+.mono-label,.eyebrow { font-family:'DM Mono',monospace; letter-spacing:.1em; text-transform:uppercase; font-size:.78rem; }
+.eyebrow,.text-accent { color:var(--accent); }
+.display-title { color:var(--ink); font-size:clamp(3.1rem,8vw,7rem); line-height:.99; font-weight:600; letter-spacing:-.075em; }
+.section-title { color:var(--ink); font-size:clamp(2.3rem,5vw,4.2rem); line-height:1.08; font-weight:600; }
+.body-copy { color:var(--muted); font-size:1.05rem; line-height:1.8; }
+.rule { border-color:var(--line); }
+.text-ink { color:var(--ink); }
+.text-muted,.muted-text { color:var(--muted); }
+.surface { background:var(--surface); color:var(--ink); }
+.soft-surface { background:var(--soft); }
+.editorial-link { display:inline-flex; align-items:center; gap:.55rem; color:var(--ink); font-weight:700; border-bottom:1px solid var(--accent); padding-bottom:.3rem; }
+.editorial-link:hover { color:var(--accent); }
+.section-panel,.glass-card { background:var(--surface); border:1px solid var(--line); color:var(--ink); }
+.chip { border:1px solid var(--line); color:var(--ink); padding:.4rem .8rem; border-radius:999px; font-size:.85rem; }
+.selected-work-section,.hero-editorial { background:var(--paper); color:var(--ink); }
+.form-field { width:100%; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:.65rem; padding:.8rem 1rem; }
+.form-field::placeholder { color:var(--muted); }
+.form-field:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.glass-card input,.glass-card textarea { background:var(--surface)!important; color:var(--ink)!important; border-color:var(--line)!important; }
+.glass-card label,.glass-card h3 { color:var(--ink)!important; }
+.glass-card p { color:var(--muted); }
+.glass-card input:focus,.glass-card textarea:focus { outline:2px solid var(--accent); }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }

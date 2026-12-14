@@ -16,6 +16,7 @@ export interface Project {
   link?: string;
   icon: ReactNode;
   paperLink?: string;
+  status?: 'Concept';
 }
 
 export interface Service {
