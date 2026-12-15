@@ -19,8 +19,8 @@ export const pageMetadata: Record<string, { title: string; description: string }
     description: 'Explore AI agents, retrieval systems, backend projects and published multimodal research by Sivagireeswaran S.',
   },
   '/services': {
-    title: 'AI Agents, Backend & Cloud Engineering | Sivagireeswaran S',
-    description: 'Engineering services for AI workflows, backend platforms and cloud delivery.',
+    title: 'Product Building & AI Engineering | Sivagireeswaran S',
+    description: 'Product scoping, prototyping and delivery for AI workflows, backend systems and cloud applications.',
   },
   '/contact': {
     title: 'Contact Sivagireeswaran S | Chennai, India',
