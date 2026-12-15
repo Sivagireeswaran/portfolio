@@ -19,6 +19,7 @@ const ServicesPage: React.FC = () => (
       <p className="body-copy mt-8 max-w-2xl">
         I help turn messy workflows into useful software, from figuring out what to build first to shipping it and measuring whether it helped.
       </p>
+      <p className="body-copy mt-4">Based in Chennai, India. Open to remote work worldwide.</p>
     </div>
     <section className="mt-16 border-t rule py-16">
       <div className="container mx-auto px-4 sm:px-6">
