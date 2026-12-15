@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
+import { caseStudyPath } from '../site';
 import React, { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, X } from 'lucide-react';
 import { projects } from '../data/projects';
 import { Project } from '../types';
@@ -32,11 +33,11 @@ const PortfolioPage: React.FC = () => {
     window.history.replaceState(null, '', '#' + project.id);
   };
 
-  return <><Helmet><title>Work | Sivagireeswaran S.</title><meta name="description" content="AI systems, backend engineering, research, and product concepts by Sivagireeswaran S." /></Helmet>
-    <div className="page-shell"><div className="container mx-auto px-4 sm:px-6">
+  return <><div className="page-shell"><div className="container mx-auto px-4 sm:px-6">
       <p className="eyebrow">Selected work</p>
       <h1 className="display-title mt-7 max-w-4xl">Proof in the <span className="text-accent">products.</span></h1>
       <p className="body-copy mt-8 max-w-2xl">Software, AI systems, research, and concepts. Open a project to see the problem, approach, and result.</p>
+      <Link to={caseStudyPath} className="editorial-link mt-6">Read the multi-agent vision case study <ArrowUpRight size={18} /></Link>
       <div className="mt-16 border-t rule">{ordered.map((project, index) => <button type="button" onClick={() => open(project)} key={project.id} className="group grid w-full gap-6 border-b rule py-8 text-left transition-colors hover:bg-[var(--soft)] md:grid-cols-[.12fr_.7fr_1fr_auto] md:items-center">
         <span className="eyebrow">{String(index + 1).padStart(2, '0')}</span>
         <div className="aspect-[16/10] overflow-hidden rounded-lg bg-[var(--soft)]"><ProjectCover project={project} /></div>

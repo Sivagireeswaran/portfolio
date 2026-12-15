@@ -1,12 +1,20 @@
-import { inject } from "@vercel/analytics";
-inject();
+import { inject } from '@vercel/analytics';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
 import App from './App';
 import './index.css';
 
-createRoot(document.getElementById('root')!).render(
+inject();
+const root = document.getElementById('root')!;
+const app = (
   <StrictMode>
-    <App />
+    <HelmetProvider>
+      <BrowserRouter><App /></BrowserRouter>
+    </HelmetProvider>
   </StrictMode>
 );
+
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);

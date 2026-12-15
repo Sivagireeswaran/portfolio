@@ -1,5 +1,4 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SkillSet from '../components/home/SkillSet';
@@ -23,8 +22,7 @@ const achievements = [
   ['Rajyapuraskar Award', 'State-level recognition from Bharat Scouts & Guides.'],
 ];
 
-const AboutPage: React.FC = () => <><Helmet><title>About | Sivagireeswaran S.</title><meta name="description" content="Meet Sivagireeswaran S., a generative AI and backend engineer based in Chennai." /></Helmet>
-  <div className="page-shell"><div className="container mx-auto px-4 sm:px-6">
+const AboutPage: React.FC = () => <><div className="page-shell"><div className="container mx-auto px-4 sm:px-6">
     <p className="eyebrow">About / The engineer behind the work</p>
     <h1 className="display-title mt-7 max-w-4xl">Curious by nature. <span className="text-accent">Practical by design.</span></h1>
     <div className="mt-16 grid gap-12 border-t rule pt-12 md:grid-cols-[.7fr_1fr]">

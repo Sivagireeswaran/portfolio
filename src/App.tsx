@@ -1,7 +1,6 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { HelmetProvider } from 'react-helmet-async';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Layout from './components/layout/Layout';
 import HomePage from './pages/HomePage';
@@ -11,13 +10,17 @@ import ServicesPage from './pages/ServicesPage';
 import ContactPage from './pages/ContactPage';
 import ScrollToTop from './components/utils/ScrollToTop';
 
+import SiteMetadata from './components/SiteMetadata';
+import VisionCaseStudy from './pages/VisionCaseStudy';
+import { caseStudyPath } from './site';
+
 const AnimatedRoutes: React.FC = () => {
   const location = useLocation();
   return (
     <AnimatePresence mode="wait">
       <motion.div
         key={location.pathname}
-        initial={{ opacity: 0, y: 8 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.25 }}
@@ -28,6 +31,8 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path={caseStudyPath} element={<VisionCaseStudy />} />
+          <Route path="*" element={<div className="page-shell"><div className="container mx-auto px-4"><h1 className="section-title">Page not found</h1><Link to="/" className="editorial-link mt-5">Back to home</Link></div></div>} />
         </Routes>
       </motion.div>
     </AnimatePresence>
@@ -36,16 +41,13 @@ const AnimatedRoutes: React.FC = () => {
 
 function App() {
   return (
-    <HelmetProvider>
-      <ThemeProvider>
-        <Router>
-          <ScrollToTop />
-          <Layout>
-            <AnimatedRoutes />
-          </Layout>
-        </Router>
-      </ThemeProvider>
-    </HelmetProvider>
+    <ThemeProvider>
+      <SiteMetadata />
+      <ScrollToTop />
+      <Layout>
+        <AnimatedRoutes />
+      </Layout>
+    </ThemeProvider>
   );
 }
 
