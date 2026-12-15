@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { caseStudyPath } from '../../site';
 import { projects } from '../../data/projects';
 import AgentArchitecture from '../work/AgentArchitecture';
 import ArchitectureVisual from '../work/ArchitectureVisual';
@@ -27,6 +28,7 @@ const SelectedWork: React.FC = () => (
               <div><strong className="text-ink block text-2xl">~180s → &lt;60s</strong><span className="text-muted text-sm">processing latency</span></div>
               <div><strong className="text-ink block text-2xl">4,000+</strong><span className="text-muted text-sm">internal users</span></div>
             </div>
+            <Link to={caseStudyPath} className="editorial-link mt-7">Read the vision pipeline case study <ArrowUpRight size={18} /></Link>
           </div>
           <ArchitectureVisual />
         </div>
