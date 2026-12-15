@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
-const greetings = ['Hello', 'Bonjour', 'Hola', 'Ciao', 'Namaste', 'வணக்கம்'];
+const greetings = ['Hello', 'Bonjour', 'Hola', 'Ciao', 'नमस्ते', 'வணக்கம்'];
 
 const IntroLoader: React.FC = () => {
   const reduced = useReducedMotion();
