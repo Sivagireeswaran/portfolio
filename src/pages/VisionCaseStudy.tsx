@@ -20,7 +20,6 @@ export default function VisionCaseStudy() {
             <h2 className="text-ink text-2xl font-semibold">The result</h2>
             <p className="body-copy mt-4">Processing time dropped from about 180 seconds to under 60 seconds. The improvement came from running independent work at the same time rather than treating every step as a dependency.</p>
           </section>
-          <p className="body-copy text-sm">This summary omits client names, source code and internal data.</p>
           <Link className="editorial-link" to="/portfolio">Explore more projects</Link>
         </div>
       </div>
